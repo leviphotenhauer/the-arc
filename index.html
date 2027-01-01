@@ -792,7 +792,7 @@ var SUN=(function(){
  var held=null;
  var cs=document.getElementById('csun');function soft(){if(!document.documentElement.classList.contains('nogl'))return;var f=to.fl>.5;cs.style.transform='translate3d('+to.x+'px,'+(to.y-(f?0:scrollY))+'px,0) scale('+(f?H*1.9/200:to.r/140)+')'}
  addEventListener('scroll',soft,{passive:true});
- return{soft:soft,colors:function(c){tgt=c},set:function(o){for(var k in o)to[k]=o[k];soft();if(o.fl!==undefined)scroll=o.fl>.5?0:scrollY},hold:function(o){if(!held)held=Object.assign({},to);this.set(o)},release:function(){if(held){var b=held;held=null;this.set(b)}},isHeld:function(){return!!held},touch:function(x,y){hit=[x,y,0]},pull:function(v){pullTo=v},kick:function(v){vel.r+=v},jump:function(o){for(var k in o)cur[k]=to[k]=o[k]},flood:function(){return Math.hypot(W,H)*1.02},state:function(){return{cur:cur,to:to,ready:ready}}}})();
+ return{soft:soft,colors:function(c){tgt=c},set:function(o){for(var k in o)to[k]=o[k];if(!to.seen&&o.x!==undefined){to.seen=1;cur.x=o.x;cur.y=o.y;cur.r=o.r*.35}soft();if(o.fl!==undefined)scroll=o.fl>.5?0:scrollY},hold:function(o){if(!held)held=Object.assign({},to);this.set(o)},release:function(){if(held){var b=held;held=null;this.set(b)}},isHeld:function(){return!!held},touch:function(x,y){hit=[x,y,0]},pull:function(v){pullTo=v},kick:function(v){vel.r+=v},jump:function(o){for(var k in o)cur[k]=to[k]=o[k]},flood:function(){return Math.hypot(W,H)*1.02},state:function(){return{cur:cur,to:to,ready:ready}}}})();
 addEventListener('pointerdown',function(e){SUN.touch(e.clientX,e.clientY)},{passive:true});
 /* Embers: a few always drifting up, a burst when you finish something. */
 var FX=(function(){var c=document.getElementById('sparks'),x=c.getContext('2d'),P=[],W,H,R,on=false,last=0,next=0;
